@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Autopilot Car App</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      padding: 25px;
+      border-radius: 15px;
+      width: 380px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    input::placeholder {
+      color: #ddd;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .page {
+      display: none;
+    }
+
+    #speed {
+      margin-top: 10px;
+      color: #00ffcc;
+    }
+
+    #mapLink {
+      display: none;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="container page" style="display:block;">
+  <h2>Autopilot Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboardPage" class="container page">
+  <h2>Autopilot Dashboard</h2>
+
+  <input type="text" id="current" placeholder="Current Location">
+  <input type="text" id="destination" placeholder="Destination">
+
+  <button onclick="startAutopilot()">Start Autopilot</button>
+
+  <h3 id="speed"></h3>
+
+  <!-- REAL GOOGLE MAP LINK -->
+  <a id="mapLink" target="_blank">
+    <button>Open in Google Maps</button>
+  </a>
+</div>
+
+<script>
+  function showPage(pageId){
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "none";
+    document.getElementById(pageId).style.display = "block";
+  }
+
+  function login(){
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user && pass){
+      showPage("dashboardPage");
+    } else {
+      alert("Enter login details");
+    }
+  }
+
+  function startAutopilot(){
+    let current = document.getElementById("current").value;
+    let dest = document.getElementById("destination").value;
+
+    if(current && dest){
+      let speed = Math.floor(Math.random() * 80) + 20;
+      document.getElementById("speed").innerText = "Car Speed: " + speed + " km/h";
+
+      alert("Car is moving to your destination");
+
+      document.getElementById("mapLink").style.display = "block";
+
+      // ✅ Real Google Maps link
+      let link = "https://www.google.com/maps/dir/?api=1&origin="
+                 + encodeURIComponent(current)
+                 + "&destination="
+                 + encodeURIComponent(dest)
+                 + "&travelmode=driving";
+
+      document.getElementById("mapLink").href = link;
+
+    } else {
+      alert("Enter locations");
+    }
+  }
+</script>
+
+</body>
+</html>
